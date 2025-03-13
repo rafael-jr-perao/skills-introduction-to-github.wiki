@@ -60,24 +60,28 @@ Ao criar uma tabela de tráfego, o parâmetro de prioridade pode ser especificad
 
 `traffic table ip index 10 cir 10240 cbs 20480 pir 20480 pbs 40960 priority 7`
 
-Aqui, o tráfego associado a essa tabela (índice 10) terá prioridade máxima (7).
+> Aqui, o tráfego associado a essa tabela (índice 100) terá prioridade máxima (7).
+
 Você também pode associar isso a uma porta de serviço:
+
 `service-port 1 vlan 100 gpon 0/1/0 ont 0 gemport 1 inbound traffic-table index 10 outbound traffic-table index 10`
-O tráfego desse cliente será tratado com prioridade 7.
-Diferenças Práticas entre 1 e 7
-Latência e Jitter: Tráfego com prioridade 7 terá latência e jitter menores em redes congestionadas, enquanto prioridade 1 pode sofrer atrasos significativos.
-Garantia de Entrega: Prioridade 7 tem maior chance de entrega em tempo hábil; prioridade 1 pode ter pacotes descartados primeiro se houver sobrecarga.
-Uso Típico:
-7: Serviços premium ou críticos (ex.: chamadas VoIP de emergência).
-1: Tráfego "best effort" (ex.: torrent ou atualizações de software).
+
+> O tráfego desse cliente será tratado com prioridade 7.
+
+* Diferenças Práticas entre 1 e 7
+* * Latência e Jitter: Tráfego com prioridade 7 terá latência e jitter menores em redes congestionadas, enquanto prioridade 1 pode sofrer atrasos significativos.
+* * Garantia de Entrega: Prioridade 7 tem maior chance de entrega em tempo hábil; prioridade 1 pode ter pacotes descartados primeiro se houver sobrecarga.
+**  Uso Típico:
+* * * 7: Serviços premium ou críticos (ex.: chamadas VoIP de emergência).
+* * * 1: Tráfego "best effort" (ex.: torrent ou atualizações de software).
+
 Contexto na OLT Huawei
 Na MA5800-X7, as filas de prioridade (1 a 7) são implementadas no hardware das portas GPON e nas placas de controle. A OLT usa até 8 filas por padrão (0 a 7), mas o apresentador mencionou 1 a 7, possivelmente porque:
-
-A fila 0 é reservada para tráfego interno (controle da OLT) ou não é configurável diretamente na Traffic Table.
-O intervalo 1-7 é o padrão ajustável para serviços de clientes.
-Resumo
-1: Menor prioridade, tráfego tratado por último ou com menos recursos.
-7: Maior prioridade, tráfego tratado primeiro ou com mais recursos.
-A diferença está na ordem de atendimento e na garantia de banda/latência, dependendo do modo de QoS (SP ou WRR).
+* A fila 0 é reservada para tráfego interno (controle da OLT) ou não é configurável diretamente na Traffic Table.
+* O intervalo 1-7 é o padrão ajustável para serviços de clientes.
+* Resumo
+* 1: Menor prioridade, tráfego tratado por último ou com menos recursos.
+* 7: Maior prioridade, tráfego tratado primeiro ou com mais recursos.
+* A diferença está na ordem de atendimento e na garantia de banda/latência, dependendo do modo de QoS (SP ou WRR).
 
 

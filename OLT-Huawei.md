@@ -33,27 +33,28 @@ criar uma tabela de tráfego para limitar a banda downstream:
 * pbs 40960: Permite bursts maiores até 40 MB no pico.
 * Se o CIR fosse menor que o PIR (ex.: CIR 5120 kbps e PIR 10240 kbps), o cliente teria 5 Mbps garantidos, mas poderia chegar a 10 Mbps se a rede estivesse ociosa.
 
-No contexto da configuração da OLT Huawei, tanto no DBA Profile (para upload) quanto no Traffic Table (para download). Ao configurar o T-CONT tipo 3 no DBA Profile, ele especifica uma banda mínima fixa que a ONU sempre terá disponível para transmissão. Da mesma forma, no Traffic Table, define-se uma banda mínima assegurada para o fluxo de download.
-> > CIR - significa (Committed Information Rate, em pt, Taxa de Informação Garantida). Portanto, em resumo, CIR representa a quantidade mínima de banda que é garantida para cada ONU, tanto no sentido de upload quanto de download, assegurando um nível básico de serviço e evitando a degradação da rede em situações de alta demanda. Essa banda mínima assegurada (CIR) é crucial porque, a OLT distribui a banda e não a compartilha. Garantir uma banda mínima para cada ONU é essencial para que ela tenha o time slot necessário para transmitir e receber dados, evitando problemas como filas, latência alta e perda de pacotes.
-> * No Contexto GPON
-> * * Upstream: O CIR é configurado no perfil DBA (ex.: dba-profile add ... type3 assure 1024 max 10240), onde "assure" é similar ao CIR (banda garantida) e "max" é similar ao PIR.
-> * * Downstream: O CIR é aplicado via traffic table associada ao service-port, controlando o tráfego da OLT para a ONT.
-> * Ao configurar uma Traffic Table em uma OLT Huawei, como a MA5800-X7, o parâmetro de prioridade (muitas vezes chamado de "priority" ou associado a filas de QoS) define como o tráfego será tratado em termos de precedência em situações de congestionamento. O apresentador mencionou que os valores variam de 1 a 7, o que corresponde às filas de prioridade disponíveis no sistema de QoS da Huawei. Esses valores indicam níveis de prioridade relativa, mas a interpretação exata depende do contexto de scheduling (agendamento) configurado na OLT.
-> * * Diferença entre os Valores de 1 a 7
-> Na arquitetura QoS da Huawei, as prioridades são mapeadas para filas de tráfego, e o comportamento dessas filas depende do algoritmo de agendamento configurado (como Strict Priority - SP, Weighted Round Robin - WRR, ou uma combinação). Aqui está a explicação geral:
-> * * Escala de Prioridade:
-> * * * 1: Menor prioridade.
-> * * * 7: Maior prioridade.
-> * * * Os valores intermediários (2, 3, 4, 5, 6) representam níveis crescentes de prioridade, do mais baixo para o mais alto.
-> * Comportamento no Agendamento:
-> Strict Priority (SP): Se o modo de agendamento for SP (prioridade estrita), o tráfego na fila de maior prioridade (7) será sempre processado primeiro até que não haja mais pacotes nessa fila. Só então a fila 6 será atendida, seguida da 5, e assim por diante, até a fila 1. Isso significa que filas de baixa prioridade podem sofrer "starvation" (fome de recursos) se as de alta prioridade estiverem sempre cheias.
-> Weighted Round Robin (WRR): Se o modo for WRR, cada fila recebe uma "fatias" de banda proporcional a um peso configurado, mas as filas de maior prioridade ainda tendem a ter preferência relativa. Nesse caso, o valor de 1 a 7 pode influenciar o peso atribuído.
-> * Aplicação Prática:
-> * * Prioridade 7: Usada para tráfego crítico, como VoIP (voz sobre IP) ou vídeo em tempo real, que exige baixa latência e jitter mínimo.
-> * * Prioridade 4-6: Tráfego importante, mas menos sensível, como streaming de vídeo ou jogos online.
-> * * Prioridade 1-3: Tráfego de baixa prioridade, como downloads em segundo plano, e-mails ou navegação web comum.
-> * * Configuração na Traffic Table
-> * * Ao criar uma tabela de tráfego, o parâmetro de prioridade pode ser especificado para classificar o tráfego. Um exemplo básico:
+> No contexto da configuração da OLT Huawei, tanto no DBA Profile (para upload) quanto no Traffic Table (para download). Ao configurar o T-CONT tipo 3 no DBA Profile, ele especifica uma banda mínima fixa que a ONU sempre terá disponível para transmissão. Da mesma forma, no Traffic Table, define-se uma banda mínima assegurada para o fluxo de download.
+> CIR - significa (Committed Information Rate, em pt, Taxa de Informação Garantida). Portanto, em resumo, CIR representa a quantidade mínima de banda que é garantida para cada ONU, tanto no sentido de upload quanto de download, assegurando um nível básico de serviço e evitando a degradação da rede em situações de alta demanda. Essa banda mínima assegurada (CIR) é crucial porque, a OLT distribui a banda e não a compartilha. Garantir uma banda mínima para cada ONU é essencial para que ela tenha o time slot necessário para transmitir e receber dados, evitando problemas como filas, latência alta e perda de pacotes.
+> No Contexto GPON
+> * Upstream: O CIR é configurado no perfil DBA (ex.: dba-profile add ... type3 assure 1024 max 10240), onde "assure" é similar ao CIR (banda garantida) e "max" é similar ao PIR.
+> * Downstream: O CIR é aplicado via traffic table associada ao service-port, controlando o tráfego da OLT para a ONT.
+
+Ao configurar uma Traffic Table em uma OLT Huawei, como a MA5800-X7, o parâmetro de prioridade (muitas vezes chamado de "priority" ou associado a filas de QoS) define como o tráfego será tratado em termos de precedência em situações de congestionamento. O apresentador mencionou que os valores variam de 1 a 7, o que corresponde às filas de prioridade disponíveis no sistema de QoS da Huawei. Esses valores indicam níveis de prioridade relativa, mas a interpretação exata depende do contexto de scheduling (agendamento) configurado na OLT.
+Diferença entre os Valores de 1 a 7
+Na arquitetura QoS da Huawei, as prioridades são mapeadas para filas de tráfego, e o comportamento dessas filas depende do algoritmo de agendamento configurado (como Strict Priority - SP, Weighted Round Robin - WRR, ou uma combinação). Aqui está a explicação geral:
+Escala de Prioridade:
+1: Menor prioridade.
+7: Maior prioridade.
+Os valores intermediários (2, 3, 4, 5, 6) representam níveis crescentes de prioridade, do mais baixo para o mais alto.
+Comportamento no Agendamento:
+Strict Priority (SP): Se o modo de agendamento for SP (prioridade estrita), o tráfego na fila de maior prioridade (7) será sempre processado primeiro até que não haja mais pacotes nessa fila. Só então a fila 6 será atendida, seguida da 5, e assim por diante, até a fila 1. Isso significa que filas de baixa prioridade podem sofrer "starvation" (fome de recursos) se as de alta prioridade estiverem sempre cheias.
+Weighted Round Robin (WRR): Se o modo for WRR, cada fila recebe uma "fatias" de banda proporcional a um peso configurado, mas as filas de maior prioridade ainda tendem a ter preferência relativa. Nesse caso, o valor de 1 a 7 pode influenciar o peso atribuído.
+Aplicação Prática:
+Prioridade 7: Usada para tráfego crítico, como VoIP (voz sobre IP) ou vídeo em tempo real, que exige baixa latência e jitter mínimo.
+Prioridade 4-6: Tráfego importante, mas menos sensível, como streaming de vídeo ou jogos online.
+Prioridade 1-3: Tráfego de baixa prioridade, como downloads em segundo plano, e-mails ou navegação web comum.
+Configuração na Traffic Table
+Ao criar uma tabela de tráfego, o parâmetro de prioridade pode ser especificado para classificar o tráfego. Um exemplo básico:
 
 text
 

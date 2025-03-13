@@ -40,8 +40,10 @@ No contexto da configuração da OLT Huawei, tanto no DBA Profile (para upload) 
 > * Downstream: O CIR é aplicado via traffic table associada ao service-port, controlando o tráfego da OLT para a ONT.
 
 Ao configurar uma Traffic Table em uma OLT Huawei, como a MA5800-X7, o parâmetro de prioridade (muitas vezes chamado de "priority" ou associado a filas de QoS) define como o tráfego será tratado em termos de precedência em situações de congestionamento. O apresentador mencionou que os valores variam de 1 a 7, o que corresponde às filas de prioridade disponíveis no sistema de QoS da Huawei. Esses valores indicam níveis de prioridade relativa, mas a interpretação exata depende do contexto de scheduling (agendamento) configurado na OLT.
+
 Diferença entre os Valores de 1 a 7
 Na arquitetura QoS da Huawei, as prioridades são mapeadas para filas de tráfego, e o comportamento dessas filas depende do algoritmo de agendamento configurado (como Strict Priority - SP, Weighted Round Robin - WRR, ou uma combinação). Aqui está a explicação geral:
+
 Escala de Prioridade:
 1: Menor prioridade.
 7: Maior prioridade.
@@ -58,24 +60,27 @@ Ao criar uma tabela de tráfego, o parâmetro de prioridade pode ser especificad
 
 text
 
-RecolherEncapsularCopiar
+Recolher
 
+Encapsular
+
+Copiar
 traffic table ip index 10 cir 10240 cbs 20480 pir 20480 pbs 40960 priority 7
-
 Aqui, o tráfego associado a essa tabela (índice 10) terá prioridade máxima (7).
 Você também pode associar isso a uma porta de serviço:
 
 text
 
-RecolherEncapsularCopiar
+Recolher
 
+Encapsular
+
+Copiar
 service-port 1 vlan 100 gpon 0/1/0 ont 0 gemport 1 inbound traffic-table index 10 outbound traffic-table index 10
-
 O tráfego desse cliente será tratado com prioridade 7.
 Diferenças Práticas entre 1 e 7
 Latência e Jitter: Tráfego com prioridade 7 terá latência e jitter menores em redes congestionadas, enquanto prioridade 1 pode sofrer atrasos significativos.
 Garantia de Entrega: Prioridade 7 tem maior chance de entrega em tempo hábil; prioridade 1 pode ter pacotes descartados primeiro se houver sobrecarga.
-
 Uso Típico:
 7: Serviços premium ou críticos (ex.: chamadas VoIP de emergência).
 1: Tráfego "best effort" (ex.: torrent ou atualizações de software).
@@ -88,3 +93,5 @@ Resumo
 1: Menor prioridade, tráfego tratado por último ou com menos recursos.
 7: Maior prioridade, tráfego tratado primeiro ou com mais recursos.
 A diferença está na ordem de atendimento e na garantia de banda/latência, dependendo do modo de QoS (SP ou WRR).
+
+

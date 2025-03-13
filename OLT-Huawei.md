@@ -12,43 +12,28 @@ Tipos de Vlan
 
 ## 2 Second Step - Creat DBA Profile e Traffic Table 
 Create Configuração de **DBA Profile** e **Traffic Table** (**Alocação Dinâmica de Banda**):
-para fazer o controle de banda dentro da OLT ou seja a alocação dinâmica de banda a OLT Huawei usa o DBA profile e o Traffic Table.
+para fazer o controle de banda dentro da OLT ou seja a alocação dinâmica de banda a OLT Huawei usa o DBA profile e o Traffic Table, pode ser usado o mesmo index de dba-profile e traffic table.
 > DBA Profile (Upstream): O DBA (Dynamic Bandwidth Allocation) profile é crucial para a alocação dinâmica de banda no sentido de upload (upstream). É criado utilizando o comando dba-profile add seguido de um ID e um nome. É fundamental definir o tipo de T-CONT (Traffic Container) a ser utilizado. recomenda o Tipo 3, que oferece uma banda mínima fixa assegurada e uma banda máxima permitida. Isso garante que cada ONU tenha uma banda mínima para transmissão (necessária para o time slot) e possa utilizar a banda disponível na porta PON até um limite máximo. No exemplo, foi criado um DBA profile com ID 100, nome "BANDWITH-1GB-UPLOAD", com T-CONT tipo 3, banda mínima assegurada de 7168 kbit/s (aproximadamente 7 Mbps) e banda máxima de 1 Giga. Este valor mínimo é calculado com base na distribuição da banda total da porta PON pelo número de ONUs, levando em conta o overhead.
 
 `dba-profile add profile-id 100 profile-name BANDWITH-1GB-UPLOAD type3 assure 7168 max 1000000`
 
+show created DBA-PROFILE, em pt, mostrar o DBA-PROFILE criado
+`display dba-profile profile-id 100`
 
-
-display dba-profile profile-id 100
-
-Traffic Table (Downstream): O Traffic Table é utilizado para a alocação dinâmica de banda no sentido de download (downstream). É configurado com o comando traffic table ip index seguido de um ID. Similar ao DBA profile, define-se uma banda mínima assegurada (CIR), uma banda máxima permitida (PIR) e prioridades. No exemplo, foi criado um Traffic Table com ID 100, banda mínima assegurada de 20 Mbps (modificado para 25 Mbps posteriormente) e banda máxima de 1 Giga, com prioridade. A prioridade também é um fator importante no controle de pacotes. A configuração correta do Traffic Table e do DBA Profile é essencial para evitar filas, latência alta e problemas de desempenho na rede GPON, além de otimizar o uso da CPU da OLT.
-
-
-
-#command
-
-## traffic table ip index 100
-
-
-
-traffic trable do tipo ip
-
-usando o mesmo index de dba-profile e traffic table.
-
-
-
-CIR - significa (Committed Information Rate, em pt, Taxa de Informação Garantida). Portanto, em resumo, CIR representa a quantidade mínima de banda que é garantida para cada ONU, tanto no sentido de upload quanto de download, assegurando um nível básico de serviço e evitando a degradação da rede em situações de alta demanda.
-
-No contexto da configuração da OLT Huawei, tanto no DBA Profile (para upload) quanto no Traffic Table (para download). Ao configurar o T-CONT tipo 3 no DBA Profile, ele especifica uma banda mínima fixa que a ONU sempre terá disponível para transmissão. Da mesma forma, no Traffic Table, define-se uma banda mínima assegurada para o fluxo de download.
-
-Essa banda mínima assegurada (CIR) é crucial porque, a OLT distribui a banda e não a compartilha. Garantir uma banda mínima para cada ONU é essencial para que ela tenha o time slot necessário para transmitir e receber dados, evitando problemas como filas, latência alta e perda de pacotes.
-
-
+> Traffic Table (Downstream): O Traffic Table é utilizado para a alocação dinâmica de banda no sentido de download (downstream). É configurado com o comando traffic table ip index seguido de um ID. Similar ao DBA profile, define-se uma banda mínima assegurada (CIR), uma banda máxima permitida (PIR) e prioridades. No exemplo, foi criado um Traffic Table com ID 100, banda mínima assegurada de 20 Mbps (modificado para 25 Mbps posteriormente) e banda máxima de 1 Giga, com prioridade. A prioridade também é um fator importante no controle de pacotes. A configuração correta do Traffic Table e do DBA Profile é essencial para evitar filas, latência alta e problemas de desempenho na rede GPON, além de otimizar o uso da CPU da OLT. (O traffic table criado abaixo é do tipo IP).
 
 criar uma tabela de tráfego para limitar a banda downstream:
+`traffic table ip index 100 cir 10240 cbs 20480 pir 10240 pbs 40960 priority 4 priority policy`
+
+No contexto da configuração da OLT Huawei, tanto no DBA Profile (para upload) quanto no Traffic Table (para download). Ao configurar o T-CONT tipo 3 no DBA Profile, ele especifica uma banda mínima fixa que a ONU sempre terá disponível para transmissão. Da mesma forma, no Traffic Table, define-se uma banda mínima assegurada para o fluxo de download.
+* CIR - significa (Committed Information Rate, em pt, Taxa de Informação Garantida). Portanto, em resumo, CIR representa a quantidade mínima de banda que é garantida para cada ONU, tanto no sentido de upload quanto de download, assegurando um nível básico de serviço e evitando a degradação da rede em situações de alta demanda. Essa banda mínima assegurada (CIR) é crucial porque, a OLT distribui a banda e não a compartilha. Garantir uma banda mínima para cada ONU é essencial para que ela tenha o time slot necessário para transmitir e receber dados, evitando problemas como filas, latência alta e perda de pacotes.
+
+
+
+
 #command
 
-##traffic table ip index 10 cir 10240 cbs 20480 pir 10240 pbs 40960 priority 4 priority policy
+##t
 
 
 

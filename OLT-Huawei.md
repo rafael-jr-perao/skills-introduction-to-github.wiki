@@ -27,12 +27,13 @@ criar uma tabela de tráfego para limitar a banda downstream:
 
 `traffic table ip index 100 cir 10240 cbs 20480 pir 10240 pbs 40960 priority 4 priority policy`
 
-No contexto da configuração da OLT Huawei, tanto no DBA Profile (para upload) quanto no Traffic Table (para download). Ao configurar o T-CONT tipo 3 no DBA Profile, ele especifica uma banda mínima fixa que a ONU sempre terá disponível para transmissão. Da mesma forma, no Traffic Table, define-se uma banda mínima assegurada para o fluxo de download.
 * cir 10240: Garante 10 Mbps (10240 kbps) como largura de banda mínima.
 * cbs 20480: Permite bursts de até 20 MB adicionais dentro do CIR.
 * pir 10240: Define o pico máximo também como 10 Mbps (neste caso, igual ao CIR, limitando estritamente a banda).
 * pbs 40960: Permite bursts maiores até 40 MB no pico.
 * Se o CIR fosse menor que o PIR (ex.: CIR 5120 kbps e PIR 10240 kbps), o cliente teria 5 Mbps garantidos, mas poderia chegar a 10 Mbps se a rede estivesse ociosa.
+
+No contexto da configuração da OLT Huawei, tanto no DBA Profile (para upload) quanto no Traffic Table (para download). Ao configurar o T-CONT tipo 3 no DBA Profile, ele especifica uma banda mínima fixa que a ONU sempre terá disponível para transmissão. Da mesma forma, no Traffic Table, define-se uma banda mínima assegurada para o fluxo de download.
 * CIR - significa (Committed Information Rate, em pt, Taxa de Informação Garantida). Portanto, em resumo, CIR representa a quantidade mínima de banda que é garantida para cada ONU, tanto no sentido de upload quanto de download, assegurando um nível básico de serviço e evitando a degradação da rede em situações de alta demanda. Essa banda mínima assegurada (CIR) é crucial porque, a OLT distribui a banda e não a compartilha. Garantir uma banda mínima para cada ONU é essencial para que ela tenha o time slot necessário para transmitir e receber dados, evitando problemas como filas, latência alta e perda de pacotes.
 * No Contexto GPON
 * * Upstream: O CIR é configurado no perfil DBA (ex.: dba-profile add ... type3 assure 1024 max 10240), onde "assure" é similar ao CIR (banda garantida) e "max" é similar ao PIR.

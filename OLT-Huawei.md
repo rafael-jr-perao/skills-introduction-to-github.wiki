@@ -1,6 +1,6 @@
 # Configuring OLT Huawei - Configurando uma OLT Huawei
 
-## 1 - First Step - Creat vlans (Primeiro passo: Criação das vlans)
+## 1 - First Step - Create vlans (Primeiro passo: Criação das vlans)
 **Criação de VLAN de Serviço**: O primeiro passo é criar uma VLAN que será utilizada para os serviços. A criação de uma VLAN em equipamentos Huawei pode ser feita utilizando o comando vlan seguido do número da VLAN e opções como smart para o modo serviço . É possível também associar a VLAN a uma interface específica. A decisão de quantas VLANs criar (uma ou várias por serviço, porta, slot, etc.).
 
 Tipos de Vlan
@@ -10,7 +10,7 @@ Tipos de Vlan
 * super
 * to
 
-## 2 Second Step - Creat DBA Profile e Traffic Table 
+## 2 Second Step - Create DBA Profile e Traffic Table 
 Create Configuração de **DBA Profile** e **Traffic Table** (**Alocação Dinâmica de Banda**):
 para fazer o controle de banda dentro da OLT ou seja a alocação dinâmica de banda a OLT Huawei usa o DBA profile e o Traffic Table, pode ser usado o mesmo index de dba-profile e traffic table.
 > DBA Profile (Upstream): O DBA (Dynamic Bandwidth Allocation) profile é crucial para a alocação dinâmica de banda no sentido de upload (upstream). É criado utilizando o comando dba-profile add seguido de um ID e um nome. É fundamental definir o tipo de T-CONT (Traffic Container) a ser utilizado. recomenda o Tipo 3, que oferece uma banda mínima fixa assegurada e uma banda máxima permitida. Isso garante que cada ONU tenha uma banda mínima para transmissão (necessária para o time slot) e possa utilizar a banda disponível na porta PON até um limite máximo. No exemplo, foi criado um DBA profile com ID 100, nome "BANDWITH-1GB-UPLOAD", com T-CONT tipo 3, banda mínima assegurada de 7168 kbit/s (aproximadamente 7 Mbps) e banda máxima de 1 Giga. Este valor mínimo é calculado com base na distribuição da banda total da porta PON pelo número de ONUs, levando em conta o overhead.
@@ -41,20 +41,21 @@ No contexto da configuração da OLT Huawei, tanto no DBA Profile (para upload) 
 
 Ao configurar uma Traffic Table em uma OLT Huawei, como a MA5800-X7, o parâmetro de prioridade (muitas vezes chamado de "priority" ou associado a filas de QoS) define como o tráfego será tratado em termos de precedência em situações de congestionamento. O apresentador mencionou que os valores variam de 1 a 7, o que corresponde às filas de prioridade disponíveis no sistema de QoS da Huawei. Esses valores indicam níveis de prioridade relativa, mas a interpretação exata depende do contexto de scheduling (agendamento) configurado na OLT.
 
-Diferença entre os Valores de 1 a 7
+## Diferença entre os Valores de 1 a 7
 Na arquitetura QoS da Huawei, as prioridades são mapeadas para filas de tráfego, e o comportamento dessas filas depende do algoritmo de agendamento configurado (como Strict Priority - SP, Weighted Round Robin - WRR, ou uma combinação). Aqui está a explicação geral:
-*** Escala de Prioridade:**
+* Escala de Prioridade:
 * * 1: Menor prioridade.
 * * 7: Maior prioridade.
 * * Os valores intermediários (2, 3, 4, 5, 6) representam níveis crescentes de prioridade, do mais baixo para o mais alto.
-* **Comportamento no Agendamento:**
+* Comportamento no Agendamento:
 * * Strict Priority (SP): Se o modo de agendamento for SP (prioridade estrita), o tráfego na fila de maior prioridade (7) será sempre processado primeiro até que não haja mais pacotes nessa fila. Só então a fila 6 será atendida, seguida da 5, e assim por diante, até a fila 1. Isso significa que filas de baixa prioridade podem sofrer "starvation" (fome de recursos) se as de alta prioridade estiverem sempre cheias.
 * * Weighted Round Robin (WRR): Se o modo for WRR, cada fila recebe uma "fatias" de banda proporcional a um peso configurado, mas as filas de maior prioridade ainda tendem a ter preferência relativa. Nesse caso, o valor de 1 a 7 pode influenciar o peso atribuído.
 * Aplicação Prática:
-Prioridade 7: Usada para tráfego crítico, como VoIP (voz sobre IP) ou vídeo em tempo real, que exige baixa latência e jitter mínimo.
-Prioridade 4-6: Tráfego importante, mas menos sensível, como streaming de vídeo ou jogos online.
-Prioridade 1-3: Tráfego de baixa prioridade, como downloads em segundo plano, e-mails ou navegação web comum.
-Configuração na Traffic Table
+* * Prioridade 7: Usada para tráfego crítico, como VoIP (voz sobre IP) ou vídeo em tempo real, que exige baixa latência e jitter mínimo.
+* * Prioridade 4-6: Tráfego importante, mas menos sensível, como streaming de vídeo ou jogos online.
+* * Prioridade 1-3: Tráfego de baixa prioridade, como downloads em segundo plano, e-mails ou navegação web comum.
+
+### Configuração na Traffic Table
 Ao criar uma tabela de tráfego, o parâmetro de prioridade pode ser especificado para classificar o tráfego. Um exemplo básico:
 
 `traffic table ip index 10 cir 10240 cbs 20480 pir 20480 pbs 40960 priority 7`

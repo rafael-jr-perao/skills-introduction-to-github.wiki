@@ -57,18 +57,11 @@ Prioridade 1-3: Tráfego de baixa prioridade, como downloads em segundo plano, e
 Configuração na Traffic Table
 Ao criar uma tabela de tráfego, o parâmetro de prioridade pode ser especificado para classificar o tráfego. Um exemplo básico:
 
-traffic table ip index 10 cir 10240 cbs 20480 pir 20480 pbs 40960 priority 7
+`traffic table ip index 10 cir 10240 cbs 20480 pir 20480 pbs 40960 priority 7`
+
 Aqui, o tráfego associado a essa tabela (índice 10) terá prioridade máxima (7).
 Você também pode associar isso a uma porta de serviço:
-
-text
-
-Recolher
-
-Encapsular
-
-Copiar
-service-port 1 vlan 100 gpon 0/1/0 ont 0 gemport 1 inbound traffic-table index 10 outbound traffic-table index 10
+`service-port 1 vlan 100 gpon 0/1/0 ont 0 gemport 1 inbound traffic-table index 10 outbound traffic-table index 10`
 O tráfego desse cliente será tratado com prioridade 7.
 Diferenças Práticas entre 1 e 7
 Latência e Jitter: Tráfego com prioridade 7 terá latência e jitter menores em redes congestionadas, enquanto prioridade 1 pode sofrer atrasos significativos.

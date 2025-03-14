@@ -84,8 +84,8 @@ Você também pode associar isso a uma porta de serviço:
 * Latência e Jitter: Tráfego com prioridade 7 terá latência e jitter menores em redes congestionadas, enquanto prioridade 1 pode sofrer atrasos significativos.
 * Garantia de Entrega: Prioridade 7 tem maior chance de entrega em tempo hábil; prioridade 1 pode ter pacotes descartados primeiro se houver sobrecarga.
 * Uso Típico:
-* * 7: Serviços premium ou críticos (ex.: chamadas VoIP de emergência).
-* * 1: Tráfego "best effort" (ex.: torrent ou atualizações de software).
+ * 7: Serviços premium ou críticos (ex.: chamadas VoIP de emergência).
+ * 1: Tráfego "best effort" (ex.: torrent ou atualizações de software).
 
 ### Contexto na OLT Huawei
 Na MA5800-X7, as filas de prioridade (1 a 7) são implementadas no hardware das portas GPON e nas placas de controle. A OLT usa até 8 filas por padrão (0 a 7), mas o apresentador mencionou 1 a 7, possivelmente porque:

@@ -14,7 +14,7 @@ Tipos de Vlan
 * super
 * to
 
-## 2 Second Step - Create DBA Profile e Traffic Table 
+## 2. Second Step: Create DBA Profile e Traffic Table 
 Create Configuração de **DBA Profile** e **Traffic Table** (**Alocação Dinâmica de Banda**):
 para fazer o controle de banda dentro da OLT ou seja a alocação dinâmica de banda a OLT Huawei usa o DBA profile e o Traffic Table, pode ser usado o mesmo index de dba-profile e traffic table.
 > DBA Profile (Upstream): O DBA (Dynamic Bandwidth Allocation) profile é crucial para a alocação dinâmica de banda no sentido de upload (upstream). É criado utilizando o comando dba-profile add seguido de um ID e um nome. É fundamental definir o tipo de T-CONT (Traffic Container) a ser utilizado. recomenda o Tipo 3, que oferece uma banda mínima fixa assegurada e uma banda máxima permitida. Isso garante que cada ONU tenha uma banda mínima para transmissão (necessária para o time slot) e possa utilizar a banda disponível na porta PON até um limite máximo. No exemplo, foi criado um DBA profile com ID 100, nome "BANDWITH-1GB-UPLOAD", com T-CONT tipo 3, banda mínima assegurada de 7168 kbit/s (aproximadamente 7 Mbps) e banda máxima de 1 Giga. Este valor mínimo é calculado com base na distribuição da banda total da porta PON pelo número de ONUs, levando em conta o overhead.
@@ -22,6 +22,7 @@ para fazer o controle de banda dentro da OLT ou seja a alocação dinâmica de b
 `dba-profile add profile-id 100 profile-name BANDWITH-1GB-UPLOAD type3 assure 7168 max 1000000`
 
 show created DBA-PROFILE, em pt, mostrar o DBA-PROFILE criado:
+![image](https://github.com/user-attachments/assets/322ac497-3f18-48ea-881f-c5b5cfbecd1a)
 
 `display dba-profile profile-id 100`
 

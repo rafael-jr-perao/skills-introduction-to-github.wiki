@@ -132,9 +132,10 @@ Aqui está um exemplo básico para um cliente residencial com internet:
 > `quit                     # Sai do modo de configuração do perfil`\
 
 Depois de criado, esse perfil é vinculado a uma ONT:
-`interface gpon 0/1`\
-`ont add 0 sn-auth "48575443ABCDEF12" omci ont-lineprofile-id 10 ont-srvprofile-id 10 desc "Cliente_01"`\
-`quit`\
+
+> `interface gpon 0/1`\
+> `ont add 0 sn-auth "48575443ABCDEF12" omci ont-lineprofile-id 10 ont-srvprofile-id 10 desc "Cliente_01"`\
+> `quit`\
 
 ### Componentes Principais do ont-srvprofile
 1. ont-port:
@@ -150,7 +151,45 @@ Depois de criado, esse perfil é vinculado a uma ONT:
 * QoS: Prioridade de tráfego nas portas.
 * Portas Wi-Fi: Configuração de SSIDs (se a ONT suportar).
 
+### Exemplo com Múltiplos Serviços
+Suponha que o cliente tenha internet (VLAN 100) e IPTV (VLAN 200):
 
+`ont-srvprofile gpon profile-id 20 profile-name "SRV_INTERNET_IPTV"`\
+
+`ont-port eth 1           # Porta 1 para internet`\
+
+`ont-port eth 2           # Porta 2 para IPTV`\
+
+`port vlan eth 1 100      # VLAN 100 na porta 1`\
+
+`port vlan eth 2 200      # VLAN 200 na porta 2`\
+
+`commit`\
+
+`quit`\
+
+Nesse caso:
+* A porta Ethernet 1 da ONT entrega internet.
+* A porta Ethernet 2 entrega IPTV.
+### Diferença entre ont-srvprofile e ont-lineprofile
+* ont-lineprofile: Configura o "caminho" entre a OLT e a ONT (T-CONTs, GEM ports, largura de banda upstream).
+* ont-srvprofile: Configura o "resultado" na ONT (portas físicas, serviços entregues ao cliente).
+Por exemplo:
+* O ont-lineprofile mapeia a VLAN 100 para um GEM port.
+* O ont-srvprofile diz que essa VLAN 100 sai pela porta Ethernet 1.
+Verificação
+Após aplicar o perfil, você pode verificar:
+
+display ont info 0/1/0 0
+
+Veja se o ont-srvprofile-id está correto e se a ONT está "online".
+
+
+display ont port vlan 0/1/0 0 eth 1
+
+Confirme as VLANs associadas às portas da ONT.
+Resumo
+O ont-srvprofile é o perfil que define como a ONT vai funcionar para o cliente final: quais portas usa, quais serviços entrega e como lida com VLANs. É uma peça-chave para provisionar serviços residenciais de forma eficiente e padronizada. Se precisar de um exemplo mais específico (ex.: com IPTV ou VoIP) ou ajuda para criar um perfil, é só me dizer! Entendeu bem o conceito? Como posso te ajudar mais com isso?
 
 ---------------------------
  ont-lineprofile gpon profile-id 727 profile-name "LINE-VLAN727"

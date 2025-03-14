@@ -30,9 +30,11 @@ show created config **dba-profile**, em pt, mostrar as configurções do **dba-p
 > Traffic Table (Downstream): O Traffic Table é utilizado para a alocação dinâmica de banda no sentido de download (downstream). É configurado com o comando traffic table ip index seguido de um ID. Similar ao DBA profile, define-se uma banda mínima assegurada (CIR), uma banda máxima permitida (PIR) e prioridades. No exemplo, foi criado um Traffic Table com ID 10, banda mínima assegurada de 20 Mbps e banda máxima de 1 Giga, com prioridade. A prioridade também é um fator importante no controle de pacotes. A configuração correta do Traffic Table e do DBA Profile é essencial para evitar filas, latência alta e problemas de desempenho na rede GPON, além de otimizar o uso da CPU da OLT. (O traffic table criado abaixo é do tipo IP).
 
 criar uma tabela de tráfego para limitar a banda downstream:
-Comando abaixo utilizado para demonstrar a criação do `traffic table` (donwload), utilizado em produção.
+Comando abaixo utilizado para demonstrar a criação do **traffic table** (donwload), utilizado em produção.
+
 `traffic table ip index 100 cir 20000 pir 1000000 priority 4 priority-policy tag-in-package`
-Comando abaixo utilizado para demonstrar a criação do profile
+Comando abaixo utilizado para demonstrar a criação do profile com o CIR e o CBS seu burst e o PIR e o PBS seu burst.
+
 `traffic table ip index 100 cir 10240 cbs 20480 pir 10240 pbs 40960 priority 4 priority policy tag-in-package`
 
 * **cir 10240**: Garante 10 Mbps (10240 kbps) como largura de banda mínima.

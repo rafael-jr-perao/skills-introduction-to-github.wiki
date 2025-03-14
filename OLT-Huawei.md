@@ -125,11 +125,11 @@ Na OLT Huawei, o processo envolve:
 Aqui está um exemplo básico para um cliente residencial com internet:
 
 ### Exemplo de Configuração:
-`ont-srvprofile gpon profile-id 10 profile-name "SRV_RESIDENCIAL"`. 
-`ont-port eth 1           # Ativa a porta Ethernet 1 da ONT`. 
-`port vlan eth 1 100      # Associa a VLAN 100 (internet) à porta Ethernet 1`. 
-`commit                   # Confirma as alterações no perfil`. 
-`quit                     # Sai do modo de configuração do perfil`. 
+`ont-srvprofile gpon profile-id 10 profile-name "SRV_RESIDENCIAL"`\
+`ont-port eth 1           # Ativa a porta Ethernet 1 da ONT`\
+`port vlan eth 1 100      # Associa a VLAN 100 (internet) à porta Ethernet 1`\
+`commit                   # Confirma as alterações no perfil`\
+`quit                     # Sai do modo de configuração do perfil\
 
 Depois de criado, esse perfil é vinculado a uma ONT:
 `interface gpon 0/1`. 

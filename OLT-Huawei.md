@@ -96,6 +96,39 @@ Na MA5800-X7, as filas de prioridade (1 a 7) são implementadas no hardware das 
 * 7: Maior prioridade, tráfego tratado primeiro ou com mais recursos.
 * A diferença está na ordem de atendimento e na garantia de banda/latência, dependendo do modo de QoS (SP ou WRR).
 
+## 3. Third Step: Create Services Profiles  
+Criação de Service Profile: O Service Profile define os serviços que serão entregues nas ONUs, como internet e telefonia (FXS). É criado com o comando ont service-profile gpon profile-id seguido de um ID e um nome. Dentro do Service Profile, configura-se o modo de adaptação das portas (ethernet e POTS), geralmente utilizando um modelo adaptativo para flexibilidade. Também é possível adicionar VLANs específicas a essas interfaces dentro do profile . No exemplo, foi criado um Service Profile com ID 100, nome "P-1Gigabit", com adaptação para portas POTS (adaptativo) e internet (adaptativo até 8 interfaces). Uma VLAN de serviço (no exemplo, 3112) é associada à interface Ethernet 1 para a entrega do serviço de internet9 .
+
+O ont-srvprofile (perfil de serviço da ONT) é um componente essencial na configuração de uma OLT Huawei, como a MA5800-X7, em redes GPON. Ele define os serviços e as configurações que serão aplicados a uma ONT (Optical Network Terminal), ou seja, o equipamento no lado do cliente residencial. Esse perfil é usado para especificar como a ONT vai entregar serviços como internet, IPTV, VoIP ou outros, mapeando portas físicas (ex.: Ethernet, Wi-Fi) e VLANs associadas a esses serviços.
+Vou te explicar o que é, para que serve e como funciona no contexto de uma OLT Huawei.
+
+### O que é o ont-srvprofile?
+O ont-srvprofile é um perfil configurável na OLT que determina:
+* Quantas portas da ONT estarão ativas (ex.: portas Ethernet, POTS para telefonia, etc.).
+* Serviços associados a cada porta (ex.: VLANs para internet, IPTV, etc.).
+* Comportamento da ONT, como mapeamento de VLANs ou modo de operação (bridge ou roteado).
+Ele é aplicado a uma ONT específica durante o provisionamento, junto com o ont-lineprofile (perfil de linha, que configura a conexão física entre OLT e ONT). Enquanto o line profile foca no tráfego entre OLT e ONT (como GEM ports e T-CONTs), o service profile foca no lado do cliente (como as portas da ONT entregam os serviços).
+
+### Para que serve?
+* Personalização por cliente: Permite que a OLT configure diferentes serviços para diferentes ONTs (ex.: um cliente com apenas internet, outro com internet + IPTV).
+* Gestão de VLANs: Define como as VLANs da rede são mapeadas para as portas da ONT, garantindo que o tráfego chegue ao destino correto.
+* Flexibilidade: Facilita a padronização de serviços (ex.: um perfil para clientes residenciais, outro para empresariais).
+Por exemplo, em uma rede residencial, o ont-srvprofile pode ativar a porta Ethernet 1 da ONT e associá-la à VLAN 100 para internet.
+
+### Como funciona na prática?
+Na OLT Huawei, o processo envolve:
+1. Criar o perfil de serviço com o comando ont-srvprofile gpon.
+2. Configurar as portas da ONT e os serviços associados (ex.: VLANs).
+3. Associar o perfil a uma ONT específica durante o provisionamento.
+Aqui está um exemplo básico para um cliente residencial com internet:
+
+### Exemplo de Configuração:
+`ont-srvprofile gpon profile-id 10 profile-name "SRV_RESIDENCIAL"`
+`ont-port eth 1           # Ativa a porta Ethernet 1 da ONT`
+`port vlan eth 1 100      # Associa a VLAN 100 (internet) à porta Ethernet 1`
+`commit                   # Confirma as alterações no perfil`
+`quit                     # Sai do modo de configuração do perfil`
+
 
 ---------------------------
  ont-lineprofile gpon profile-id 727 profile-name "LINE-VLAN727"

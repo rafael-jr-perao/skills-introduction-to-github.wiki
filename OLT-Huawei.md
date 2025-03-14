@@ -107,12 +107,14 @@ O ont-srvprofile é um perfil configurável na OLT que determina:
 * Quantas portas da ONT estarão ativas (ex.: portas Ethernet, POTS para telefonia, etc.).
 * Serviços associados a cada porta (ex.: VLANs para internet, IPTV, etc.).
 * Comportamento da ONT, como mapeamento de VLANs ou modo de operação (bridge ou roteado).
+
 Ele é aplicado a uma ONT específica durante o provisionamento, junto com o ont-lineprofile (perfil de linha, que configura a conexão física entre OLT e ONT). Enquanto o line profile foca no tráfego entre OLT e ONT (como GEM ports e T-CONTs), o service profile foca no lado do cliente (como as portas da ONT entregam os serviços).
 
 ### Para que serve?
 * Personalização por cliente: Permite que a OLT configure diferentes serviços para diferentes ONTs (ex.: um cliente com apenas internet, outro com internet + IPTV).
 * Gestão de VLANs: Define como as VLANs da rede são mapeadas para as portas da ONT, garantindo que o tráfego chegue ao destino correto.
 * Flexibilidade: Facilita a padronização de serviços (ex.: um perfil para clientes residenciais, outro para empresariais).
+
 Por exemplo, em uma rede residencial, o ont-srvprofile pode ativar a porta Ethernet 1 da ONT e associá-la à VLAN 100 para internet.
 
 ### Como funciona na prática?
@@ -123,11 +125,11 @@ Na OLT Huawei, o processo envolve:
 Aqui está um exemplo básico para um cliente residencial com internet:
 
 ### Exemplo de Configuração:
-`ont-srvprofile gpon profile-id 10 profile-name "SRV_RESIDENCIAL"`
-`ont-port eth 1           # Ativa a porta Ethernet 1 da ONT`
-`port vlan eth 1 100      # Associa a VLAN 100 (internet) à porta Ethernet 1`
-`commit                   # Confirma as alterações no perfil`
-`quit                     # Sai do modo de configuração do perfil`
+`ont-srvprofile gpon profile-id 10 profile-name "SRV_RESIDENCIAL"
+ont-port eth 1           # Ativa a porta Ethernet 1 da ONT
+port vlan eth 1 100      # Associa a VLAN 100 (internet) à porta Ethernet 1
+commit                   # Confirma as alterações no perfil
+quit                     # Sai do modo de configuração do perfil`
 
 Depois de criado, esse perfil é vinculado a uma ONT:
 `interface gpon 0/1`

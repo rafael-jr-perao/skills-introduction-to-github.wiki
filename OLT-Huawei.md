@@ -129,13 +129,13 @@ Aqui está um exemplo básico para um cliente residencial com internet:
 > `ont-port eth 1           # Ativa a porta Ethernet 1 da ONT`\
 > `port vlan eth 1 100      # Associa a VLAN 100 (internet) à porta Ethernet 1`\
 > `commit                   # Confirma as alterações no perfil`\
-> `quit                     # Sai do modo de configuração do perfil`\
+> `quit                     # Sai do modo de configuração do perfil`
 
 Depois de criado, esse perfil é vinculado a uma ONT:
 
 > `interface gpon 0/1`\
 > `ont add 0 sn-auth "48575443ABCDEF12" omci ont-lineprofile-id 10 ont-srvprofile-id 10 desc "Cliente_01"`\
-> `quit`\
+> `quit`
 
 ### Componentes Principais do ont-srvprofile
 1. ont-port:
@@ -154,19 +154,13 @@ Depois de criado, esse perfil é vinculado a uma ONT:
 ### Exemplo com Múltiplos Serviços
 Suponha que o cliente tenha internet (VLAN 100) e IPTV (VLAN 200):
 
-`ont-srvprofile gpon profile-id 20 profile-name "SRV_INTERNET_IPTV"`\
-
-`ont-port eth 1           # Porta 1 para internet`\
-
-`ont-port eth 2           # Porta 2 para IPTV`\
-
-`port vlan eth 1 100      # VLAN 100 na porta 1`\
-
-`port vlan eth 2 200      # VLAN 200 na porta 2`\
-
-`commit`\
-
-`quit`\
+> `ont-srvprofile gpon profile-id 20 profile-name "SRV_INTERNET_IPTV"`\
+> `ont-port eth 1           # Porta 1 para internet`\
+> `ont-port eth 2           # Porta 2 para IPTV`\
+> `port vlan eth 1 100      # VLAN 100 na porta 1`\
+> `port vlan eth 2 200      # VLAN 200 na porta 2`\
+> `commit`\
+> `quit`
 
 Nesse caso:
 * A porta Ethernet 1 da ONT entrega internet.
@@ -174,9 +168,11 @@ Nesse caso:
 ### Diferença entre ont-srvprofile e ont-lineprofile
 * ont-lineprofile: Configura o "caminho" entre a OLT e a ONT (T-CONTs, GEM ports, largura de banda upstream).
 * ont-srvprofile: Configura o "resultado" na ONT (portas físicas, serviços entregues ao cliente).
+
 Por exemplo:
 * O ont-lineprofile mapeia a VLAN 100 para um GEM port.
 * O ont-srvprofile diz que essa VLAN 100 sai pela porta Ethernet 1.
+
 Verificação
 Após aplicar o perfil, você pode verificar:
 

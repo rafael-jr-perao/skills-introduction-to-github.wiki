@@ -134,20 +134,19 @@ Depois de criado, esse perfil é vinculado a uma ONT:
 `ont add 0 sn-auth "48575443ABCDEF12" omci ont-lineprofile-id 10 ont-srvprofile-id 10 desc "Cliente_01"`
 `quit`
 
-
-[Componentes Principais do ont-srvprofile
-ont-port:
-Define quais portas da ONT estarão ativas.
-Exemplo: ont-port eth 1 ativa a porta Ethernet 1; ont-port pots 1 ativa a porta de telefonia (POTS).
-Depende do modelo da ONT (ex.: Huawei HG8245H tem 4 portas Ethernet e 2 POTS).
-port vlan:
-Associa uma VLAN a uma porta específica da ONT.
-Exemplo: port vlan eth 1 100 significa que a porta Ethernet 1 entrega tráfego da VLAN 100.
-Pode operar em modo "tagged" (com tag VLAN) ou "untagged" (sem tag, comum para clientes residenciais).
-Outras Configurações (Opcionais):
-Multicast: Para IPTV (ex.: multicast mode igmp-snooping).
-QoS: Prioridade de tráfego nas portas.
-Portas Wi-Fi: Configuração de SSIDs (se a ONT suportar).](https://grok.com/chat/48fa5799-8501-4a77-88c5-20c87df281b5#:~:text=Componentes%20Principais%20do,a%20ONT%20suportar).)
+### Componentes Principais do ont-srvprofile
+1. ont-port:
+* Define quais portas da ONT estarão ativas.
+* Exemplo: ont-port eth 1 ativa a porta Ethernet 1; ont-port pots 1 ativa a porta de telefonia (POTS).
+* Depende do modelo da ONT (ex.: Huawei HG8245H tem 4 portas Ethernet e 2 POTS).
+2. port vlan:
+* Associa uma VLAN a uma porta específica da ONT.
+* Exemplo: port vlan eth 1 100 significa que a porta Ethernet 1 entrega tráfego da VLAN 100.
+* Pode operar em modo "tagged" (com tag VLAN) ou "untagged" (sem tag, comum para clientes residenciais).
+3. Outras Configurações (Opcionais):
+* Multicast: Para IPTV (ex.: multicast mode igmp-snooping).
+* QoS: Prioridade de tráfego nas portas.
+* Portas Wi-Fi: Configuração de SSIDs (se a ONT suportar).
 
 
 

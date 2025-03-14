@@ -23,10 +23,11 @@ para fazer o controle de banda dentro da OLT ou seja a alocação dinâmica de b
 ![image](https://github.com/user-attachments/assets/8a0212c2-18d7-46f2-abc4-bb50e6e97518)
 
 show created config **dba-profile**, em pt, mostrar as configurções do **dba-profile** criado:
+
 `display dba-profile profile-id 100`
 ![image](https://github.com/user-attachments/assets/322ac497-3f18-48ea-881f-c5b5cfbecd1a)
 
-> Traffic Table (Downstream): O Traffic Table é utilizado para a alocação dinâmica de banda no sentido de download (downstream). É configurado com o comando traffic table ip index seguido de um ID. Similar ao DBA profile, define-se uma banda mínima assegurada (CIR), uma banda máxima permitida (PIR) e prioridades. No exemplo, foi criado um Traffic Table com ID 100, banda mínima assegurada de 20 Mbps (modificado para 25 Mbps posteriormente) e banda máxima de 1 Giga, com prioridade. A prioridade também é um fator importante no controle de pacotes. A configuração correta do Traffic Table e do DBA Profile é essencial para evitar filas, latência alta e problemas de desempenho na rede GPON, além de otimizar o uso da CPU da OLT. (O traffic table criado abaixo é do tipo IP).
+> Traffic Table (Downstream): O Traffic Table é utilizado para a alocação dinâmica de banda no sentido de download (downstream). É configurado com o comando traffic table ip index seguido de um ID. Similar ao DBA profile, define-se uma banda mínima assegurada (CIR), uma banda máxima permitida (PIR) e prioridades. No exemplo, foi criado um Traffic Table com ID 10, banda mínima assegurada de 20 Mbps e banda máxima de 1 Giga, com prioridade. A prioridade também é um fator importante no controle de pacotes. A configuração correta do Traffic Table e do DBA Profile é essencial para evitar filas, latência alta e problemas de desempenho na rede GPON, além de otimizar o uso da CPU da OLT. (O traffic table criado abaixo é do tipo IP).
 
 criar uma tabela de tráfego para limitar a banda downstream:
 Comando abaixo utilizado para demonstrar a criação do `traffic table` (donwload), utilizado em produção.

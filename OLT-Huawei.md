@@ -1,5 +1,9 @@
 # Configuring OLT Huawei - Configurando uma OLT Huawei
 
+display ont autofind all
+
+
+
 ## 1 - First Step - Create vlans (Primeiro passo: Criação das vlans)
 **Criação de VLAN de Serviço**: O primeiro passo é criar uma VLAN que será utilizada para os serviços. A criação de uma VLAN em equipamentos Huawei pode ser feita utilizando o comando vlan seguido do número da VLAN e opções como smart para o modo serviço . É possível também associar a VLAN a uma interface específica. A decisão de quantas VLANs criar (uma ou várias por serviço, porta, slot, etc.).
 
@@ -24,13 +28,15 @@ show created DBA-PROFILE, em pt, mostrar o DBA-PROFILE criado:
 > Traffic Table (Downstream): O Traffic Table é utilizado para a alocação dinâmica de banda no sentido de download (downstream). É configurado com o comando traffic table ip index seguido de um ID. Similar ao DBA profile, define-se uma banda mínima assegurada (CIR), uma banda máxima permitida (PIR) e prioridades. No exemplo, foi criado um Traffic Table com ID 100, banda mínima assegurada de 20 Mbps (modificado para 25 Mbps posteriormente) e banda máxima de 1 Giga, com prioridade. A prioridade também é um fator importante no controle de pacotes. A configuração correta do Traffic Table e do DBA Profile é essencial para evitar filas, latência alta e problemas de desempenho na rede GPON, além de otimizar o uso da CPU da OLT. (O traffic table criado abaixo é do tipo IP).
 
 criar uma tabela de tráfego para limitar a banda downstream:
+Comando abaixo utilizado para demonstrar a criação do `traffic table` (donwload), utilizado em produção.
+`traffic table ip index 100 cir 20000 pir 1000000 priority 4 priority-policy tag-in-package`
+Comando abaixo utilizado para demonstrar a criação do profile
+`traffic table ip index 100 cir 10240 cbs 20480 pir 10240 pbs 40960 priority 4 priority policy tag-in-package`
 
-`traffic table ip index 100 cir 10240 cbs 20480 pir 10240 pbs 40960 priority 4 priority policy`
-
-* cir 10240: Garante 10 Mbps (10240 kbps) como largura de banda mínima.
-* cbs 20480: Permite bursts de até 20 MB adicionais dentro do CIR.
-* pir 10240: Define o pico máximo também como 10 Mbps (neste caso, igual ao CIR, limitando estritamente a banda).
-* pbs 40960: Permite bursts maiores até 40 MB no pico.
+* **cir 10240**: Garante 10 Mbps (10240 kbps) como largura de banda mínima.
+* **cbs 20480**: Permite bursts de até 20 MB adicionais dentro do CIR.
+* **pir 10240**: Define o pico máximo também como 10 Mbps (neste caso, igual ao CIR, limitando estritamente a banda).
+* **pbs 40960**: Permite bursts maiores até 40 MB no pico.
 * Se o CIR fosse menor que o PIR (ex.: CIR 5120 kbps e PIR 10240 kbps), o cliente teria 5 Mbps garantidos, mas poderia chegar a 10 Mbps se a rede estivesse ociosa.
 
 No contexto da configuração da OLT Huawei, tanto no DBA Profile (para upload) quanto no Traffic Table (para download). Ao configurar o T-CONT tipo 3 no DBA Profile, ele especifica uma banda mínima fixa que a ONU sempre terá disponível para transmissão. Da mesma forma, no Traffic Table, define-se uma banda mínima assegurada para o fluxo de download.
@@ -83,5 +89,27 @@ Na MA5800-X7, as filas de prioridade (1 a 7) são implementadas no hardware das 
 * 1: Menor prioridade, tráfego tratado por último ou com menos recursos.
 * 7: Maior prioridade, tráfego tratado primeiro ou com mais recursos.
 * A diferença está na ordem de atendimento e na garantia de banda/latência, dependendo do modo de QoS (SP ou WRR).
+
+
+---------------------------
+ ont-lineprofile gpon profile-id 727 profile-name "LINE-VLAN727"
+  tcont 5 dba-profile-id 10
+  tcont 6 dba-profile-id 11
+  gem add 5 eth tcont 5
+  gem add 6 eth tcont 6
+  gem mapping 5 0 vlan 727  
+  gem mapping 6 0 vlan 123
+  commit
+  quit
+
+
+snmp-agent local-engineid 000007DB034857023999FC3C
+ snmp-agent community read hwi_olt1
+ snmp-agent community write hwi_olt2
+ snmp-agent community read hwi_olt2
+ snmp-agent community read hwi_olt2
+ snmp-agent community write %#%#t|c,V;(NqVhbS+W*dOW):N{>3v|t/)!\ddJ4YA@Ftl"rD)P*%2nnW70Ths:Y%#%# 
+ snmp-agent sys-info version v2c
+
 
 

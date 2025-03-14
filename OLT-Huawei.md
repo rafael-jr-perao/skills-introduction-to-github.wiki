@@ -33,6 +33,8 @@ criar uma tabela de tráfego para limitar a banda downstream:
 Comando abaixo utilizado para demonstrar a criação do **traffic table** (donwload), utilizado em produção.
 
 `traffic table ip index 100 cir 20000 pir 1000000 priority 4 priority-policy tag-in-package`
+![image](https://github.com/user-attachments/assets/7681ac98-f07e-4e65-a185-d4611cbcaed1)
+
 Comando abaixo utilizado para demonstrar a criação do profile com o CIR e o CBS seu burst e o PIR e o PBS seu burst.
 
 `traffic table ip index 100 cir 10240 cbs 20480 pir 10240 pbs 40960 priority 4 priority policy tag-in-package`
